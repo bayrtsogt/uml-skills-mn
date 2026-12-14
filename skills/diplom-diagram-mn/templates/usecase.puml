@@ -1,0 +1,30 @@
+@startuml
+' Юзкейс диаграм: Номын сангийн систем (жишээ)
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+left to right direction
+
+actor "Уншигч" as Reader
+actor "Номын санч" as Librarian
+actor "Төлбөрийн систем" as Payment
+
+rectangle "Номын сангийн систем" {
+  usecase "Ном хайх" as UC1
+  usecase "Ном захиалах" as UC2
+  usecase "Нэвтрэх" as UC3
+  usecase "Торгууль төлөх" as UC4
+  usecase "Ном олгох" as UC5
+  usecase "Хугацаа сунгах" as UC6
+}
+
+Reader --> UC1
+Reader --> UC2
+Reader --> UC4
+Librarian --> UC5
+UC4 --> Payment
+
+UC2 ..> UC3 : <<include>>
+UC6 ..> UC2 : <<extend>>
+@enduml

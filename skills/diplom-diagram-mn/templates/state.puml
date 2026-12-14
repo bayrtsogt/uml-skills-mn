@@ -1,0 +1,21 @@
+@startuml
+' Төлөвийн диаграм: Захиалгын амьдралын мөчлөг
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+hide empty description
+
+state "Хүлээгдэж буй" as Pending
+state "Идэвхтэй" as Active
+state "Хаагдсан" as Closed
+state "Цуцлагдсан" as Cancelled
+
+[*] --> Pending : захиалга үүссэн
+Pending --> Active : ном олгосон
+Pending --> Cancelled : уншигч цуцалсан
+Active --> Closed : ном буцаасан
+Active --> Active : хугацаа сунгасан [сунгалт < 2]
+Closed --> [*]
+Cancelled --> [*]
+@enduml

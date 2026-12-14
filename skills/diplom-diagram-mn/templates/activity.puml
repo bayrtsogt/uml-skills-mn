@@ -1,0 +1,26 @@
+@startuml
+' Үйл ажиллагааны диаграм: Ном захиалах процесс
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+
+|Уншигч|
+start
+:Ном хайна;
+:Номыг сонгож захиална;
+|Систем|
+if (Ном байгаа юу?) then (тийм)
+  :Захиалга үүсгэнэ;
+  fork
+    :Уншигчид мэдэгдэл илгээнэ;
+  fork again
+    :Номын санчид мэдэгдэл илгээнэ;
+  end fork
+else (үгүй)
+  :Дараалалд бүртгэнэ;
+endif
+|Номын санч|
+:Номыг бэлтгэнэ;
+stop
+@enduml

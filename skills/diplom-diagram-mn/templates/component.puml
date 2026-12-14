@@ -1,0 +1,24 @@
+@startuml
+' Компонент диаграм
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+
+package "Клиент" {
+  [Веб апп (React)] as Web
+}
+package "Сервер" {
+  [REST API (Spring Boot)] as Api
+  [Мэдэгдлийн модуль] as Notify
+}
+database "MySQL" as Db
+cloud "Төлбөрийн үйлчилгээ" as Pay
+
+interface "REST /api" as IRest
+Api - IRest
+Web ..> IRest : HTTPS
+Api --> Notify
+Api --> Db : JDBC
+Api --> Pay : HTTPS
+@enduml

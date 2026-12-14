@@ -1,0 +1,42 @@
+@startuml
+' Класс диаграм (зохиомжийн түвшин)
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+hide circle
+skinparam classAttributeIconSize 0
+
+class Reader {
+  - id : Long
+  - name : String
+  - phone : String
+  + reserve(book : Book) : Reservation
+}
+class Book {
+  - isbn : String
+  - title : String
+  - available : Boolean
+  + isAvailable() : Boolean
+}
+class Reservation {
+  - id : Long
+  - createdAt : LocalDateTime
+  - status : ReservationStatus
+  + cancel() : void
+}
+enum ReservationStatus {
+  PENDING
+  ACTIVE
+  CLOSED
+}
+abstract class Person {
+  # name : String
+}
+class Librarian
+
+Person <|-- Librarian
+Reader "1" -- "0..*" Reservation : үүсгэнэ >
+Reservation "0..*" -- "1" Book : хамаарна >
+Reservation ..> ReservationStatus
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+' Түгээлтийн диаграм
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+
+node "Хэрэглэгчийн төхөөрөмж" as Client {
+  artifact "Вэб хөтөч" as Browser
+}
+node "Аппликейшн сервер (Ubuntu 22.04)" as AppSrv {
+  node "Docker" as Docker {
+    artifact "library-api.jar" as Jar
+  }
+}
+node "Өгөгдлийн сангийн сервер" as DbSrv {
+  database "MySQL 8" as Mysql
+}
+
+Browser --> Jar : HTTPS
+Jar --> Mysql : TCP/IP 3306
+@enduml

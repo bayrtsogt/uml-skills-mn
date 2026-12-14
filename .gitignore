@@ -1,0 +1,8 @@
+dist/
+# Номын бүтэн текст, скан, OCR файлыг repo-д оруулахгүй
+**/references/book-ocr.md
+*.docx
+*.pdf
+# Рендерлэсэн диаграм
+skills/**/templates/*.png
+skills/**/templates/*.svg

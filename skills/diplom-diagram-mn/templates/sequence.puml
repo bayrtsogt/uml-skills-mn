@@ -1,0 +1,33 @@
+@startuml
+' Дарааллын диаграм: "Ном захиалах" юзкейсийн биелүүлэлт
+skinparam dpi 200
+skinparam defaultFontName "DejaVu Sans"
+skinparam monochrome true
+skinparam shadowing false
+autonumber
+
+actor "Уншигч" as Reader
+boundary ":ReservationPage" as UI
+control ":ReservationController" as Ctrl
+entity ":Book" as BookE
+database "Өгөгдлийн сан" as DB
+
+Reader -> UI : номыг сонгож "Захиалах" дарна
+activate UI
+UI -> Ctrl : reserve(bookId)
+activate Ctrl
+Ctrl -> BookE : isAvailable()
+activate BookE
+BookE --> Ctrl : true/false
+deactivate BookE
+alt ном байгаа
+  Ctrl -> DB : save(reservation)
+  DB --> Ctrl : OK
+  Ctrl --> UI : амжилттай
+else ном байхгүй
+  Ctrl --> UI : "Ном олгогдсон байна"
+end
+deactivate Ctrl
+UI --> Reader : үр дүнг харуулна
+deactivate UI
+@enduml
